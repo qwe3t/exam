@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{ student.name }}</h1>
+<p>Группа: {{ student.group }}</p>
+
+{% if student.avatar %}
+    <img src="{{ student.avatar.url }}" width="150">
+{% endif %}
+
+<h3>Оценки:</h3>
+{% for mark in student.marks.all %}
+    <p>{{ mark.mark }}</p>
+{% endfor %}
+
+<a href="{% url 'student_update' student.id %}">Редактировать</a> |
+<a href="{% url 'student_delete' student.id %}">Удалить</a>
+{% endblock %}

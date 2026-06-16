@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Добавить студента</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <p>Имя: <input type="text" name="name"></p>
+    <p>Группа:
+        <select name="group">
+            {% for group in groups %}
+                <option value="{{ group.id }}">{{ group.name }}</option>
+            {% endfor %}
+        </select>
+    </p>
+    <p>Аватарка: <input type="file" name="avatar"></p>
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}
